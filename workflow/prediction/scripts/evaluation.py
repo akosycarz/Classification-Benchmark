@@ -81,6 +81,7 @@ def main():
     if hasattr(snakemake.input, "features"):
         feature_file = snakemake.input["features"]
         features = pd.read_csv(feature_file)["feature"]
+        features = features.str.replace("`", "", regex=False).str.strip()
         print(features)
         X_train = X_train.loc[:, features]
         X_test = X_test.loc[:, features]

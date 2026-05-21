@@ -111,7 +111,7 @@ def main():
     if n_features != 0:
         # Model fitting
         print("Fitting training data")
-        clf, best_parameters = model_fitting(
+        classifier, best_parameters = model_fitting(
             group,
             X_train,
             y_train,
@@ -126,16 +126,16 @@ def main():
 
         # Model testing
         print("Testing")
-        y_pred = clf.predict(X_test)
+        y_pred = classifier.predict(X_test)
         print("_______________________________")
 
         # Model evaluation
         print("Evaluating")
         if mode == "Classification":
-            if hasattr(clf, "best_estimator_"):
-                best_model = clf.best_estimator_.fit(X_train, y_train)
+            if hasattr(classifier, "best_estimator_"):
+                best_model = classifier.best_estimator_.fit(X_train, y_train)
             else:
-                best_model = clf.fit(X_train, y_train)
+                best_model = classifier.fit(X_train, y_train)
             explainer = shap.Explainer(best_model, X_train)
             shap_test = explainer(X_test)
 

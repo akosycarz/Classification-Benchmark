@@ -9,7 +9,7 @@ data_train_file = snakemake.input["data_train"]
 labels_train_file = snakemake.input["label_train"]
 data_test_file = snakemake.input["data_test"]
 labels_test_file = snakemake.input["label_test"]
-model = snakemake.input["model"]
+model_file = snakemake.input["model"]
 modelname = snakemake.wildcards.model
 method_config_file = snakemake.input["conf"]
 group = snakemake.wildcards.group
@@ -72,7 +72,7 @@ def main():
     mode, isBinary = get_mode(y_train)
 
     print("Mode = ", mode)
-    print("Model = ", model)
+    print("Model = ", model_file)
     print("Config file = ", config_file)
     print("Optimization = ", optimization)
     print("_______________________________")
@@ -117,7 +117,7 @@ def main():
             y_train,
             mode,
             modelname,
-            model,
+            model_file,
             optimization,
             config_file,
             output_evaluation,
